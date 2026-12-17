@@ -4,17 +4,17 @@ Stack: Python, SQL (SQLite), pytest. Además de [general.md](general.md).
 
 ## Nombres
 
-| Qué | Formato | Ejemplo |
-|---|---|---|
-| Módulos Python | `snake_case.py` | `liga.py` |
-| Funciones y variables | `snake_case` | `goles_por_fecha` |
-| Constantes | `UPPER_SNAKE_CASE` | `RAIZ` |
-| Consultas SQL | `sql/<nombre_consulta>.sql` | `goles_por_fecha.sql` |
-| CSV | `data/<plural>.csv` | `partidos.csv` |
-| Tablas y columnas SQL | `snake_case`, plural la tabla | `partidos`, `goles_local` |
-| Tests | `tests/test_<tema>.py` | `test_liga.py` |
-| Funciones de test | `test_ca<N>_<frase>` | `test_ca1_suma_goles_por_fecha` |
-| E2E | `tests/test_e2e.py`, `@pytest.mark.e2e` | |
+| Qué                   | Formato                                 | Ejemplo                         |
+| --------------------- | --------------------------------------- | ------------------------------- |
+| Módulos Python        | `snake_case.py`                         | `liga.py`                       |
+| Funciones y variables | `snake_case`                            | `goles_por_fecha`               |
+| Constantes            | `UPPER_SNAKE_CASE`                      | `RAIZ`                          |
+| Consultas SQL         | `sql/<nombre_consulta>.sql`             | `goles_por_fecha.sql`           |
+| CSV                   | `data/<plural>.csv`                     | `partidos.csv`                  |
+| Tablas y columnas SQL | `snake_case`, plural la tabla           | `partidos`, `goles_local`       |
+| Tests                 | `tests/test_<tema>.py`                  | `test_liga.py`                  |
+| Funciones de test     | `test_ca<N>_<frase>`                    | `test_ca1_suma_goles_por_fecha` |
+| E2E                   | `tests/test_e2e.py`, `@pytest.mark.e2e` |                                 |
 
 ## Arquitectura
 
@@ -37,12 +37,14 @@ tests/        pytest
 - Siempre alias con `AS`. Parámetros con `?`, nunca concatenar strings.
 - Partidos sin jugar tienen goles `NULL`: se tratan explícitamente.
 - Consulta: máximo 25 líneas.
+- Cada archivo .sql debe empezar con un comentario -- de una línea explicando qué devuelve la consulta
 
 ## Python
 
 - Type hints en funciones nuevas.
 - Docstring de una línea en funciones públicas.
 - `pathlib.Path`, no concatenar rutas con strings.
+- Los docstrings y comentarios deben escribirse en español
 
 ## Tests
 
