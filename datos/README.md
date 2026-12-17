@@ -10,3 +10,8 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `python liga.py`
+
+## Tabla de posiciones
+
+- `sql/posiciones.sql` y `posiciones(base)` en `liga.py` calculan `(equipo, jugados, puntos, goles_favor, goles_contra, diferencia)` con puntaje 3/1/0, ignorando partidos sin jugar (`NULL`) y desempatando por diferencia, goles a favor y equipo.
+- Tests unitarios: `python -m pytest -m "not e2e"` | E2E: `python -m pytest -m e2e` | A mano: `python liga.py`.
